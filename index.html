@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Registro de Usuario | Actividad 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Card del formulario */
+        .registro-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Main - contenido del formulario */
+        .form-main {
+            padding: 32px 28px;
+        }
+
+        /* Grupo de imagen de perfil */
+        .perfil-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #667eea;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            background: #f0f0f0;
+        }
+
+        .avatar-label {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #666;
+            background: #f3f4f6;
+            padding: 6px 14px;
+            border-radius: 40px;
+        }
+
+        /* Grupos de formulario */
+        .form-group {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1f2937;
+            font-size: 0.9rem;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 4px;
+        }
+
+        .form-group input,
+        .form-group datalist,
+        .form-group select {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: #fefefe;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+        }
+
+        /* Input color personalizado */
+        input[type="color"] {
+            height: 50px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        input[type="date"] {
+            cursor: pointer;
+        }
+
+        /* Mensajes de validación */
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .password-strength {
+            font-size: 0.75rem;
+            margin-top: 5px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            display: inline-block;
+            background: #f3f4f6;
+        }
+
+        /* Botón submit */
+        .btn-registro {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            margin-top: 15px;
+        }
+
+        .btn-registro:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+
+        .btn-registro:active {
+            transform: translateY(1px);
+        }
+
+        /* Mensaje de éxito o error general */
+        .feedback {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.success {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+
+        .feedback.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            padding: 20px 28px;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* Responsive */
+        @media (max-width: 550px) {
+            .form-main {
+                padding: 24px 20px;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .avatar-img {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header semántico -->
+        <header class="page-header">
+            <h1>📝 Registro de Usuario</h1>
+            <p>Completa todos los campos para crear tu cuenta</p>
+        </header>
+
+        <!-- Main semántico -->
+        <main>
+            <div class="registro-card">
+                <div class="form-main">
+                    <!-- Imagen de perfil (placeholder de internet) -->
+                    <div class="perfil-container">
+                        <img id="avatarImg" class="avatar-img" 
+                             src="https://ui-avatars.com/api/?background=667eea&color=fff&size=120&rounded=true&bold=true&length=2&font-size=0.50"
+                             alt="Foto de perfil predeterminada">
+                        <span class="avatar-label">🖼️ Imagen de perfil (placeholder)</span>
+                    </div>
+
+                    <form id="registroForm">
+                        <!-- Nombre completo -->
+                        <div class="form-group">
+                            <label>Nombre completo <span class="required">*</span></label>
+                            <input type="text" id="fullname" placeholder="Ej: Juan Pérez" required>
+                            <div class="error-message" id="errorName">El nombre es obligatorio</div>
+                        </div>
+
+                        <!-- Fecha de nacimiento type="date" -->
+                        <div class="form-group">
+                            <label>Fecha de nacimiento <span class="required">*</span></label>
+                            <input type="date" id="birthdate" required>
+                            <div class="error-message" id="errorDate">Selecciona tu fecha de nacimiento</div>
+                        </div>
+
+                        <!-- Contraseña (mínimo 8 caracteres) -->
+                        <div class="form-group">
+                            <label>Contraseña <span class="required">*</span></label>
+                            <input type="password" id="password" placeholder="Mínimo 8 caracteres" required>
+                            <div class="error-message" id="errorPassword">La contraseña debe tener al menos 8 caracteres</div>
+                            <span class="password-strength" id="passwordStrength">🔒 Mínimo 8 caracteres</span>
+                        </div>
+
+                        <!-- Selector de color favorito type="color" -->
+                        <div class="form-group">
+                            <label>🎨 Color favorito</label>
+                            <input type="color" id="favColor" value="#667eea">
+                        </div>
+
+                        <!-- País con datalist (sugerencias) -->
+                        <div class="form-group">
+                            <label>🌍 País <span class="required">*</span></label>
+                            <input type="text" id="country" list="paisesList" placeholder="Escribe o selecciona un país" required>
+                            <datalist id="paisesList">
+                                <option value="México">
+                                <option value="Colombia">
+                                <option value="Argentina">
+                                <option value="Chile">
+                                <option value="Perú">
+                                <option value="España">
+                                <option value="Estados Unidos">
+                                <option value="Canadá">
+                                <option value="Brasil">
+                                <option value="Uruguay">
+                                <option value="Venezuela">
+                                <option value="Ecuador">
+                                <option value="Guatemala">
+                                <option value="Costa Rica">
+                                <option value="Panamá">
+                            </datalist>
+                            <div class="error-message" id="errorCountry">Selecciona o escribe un país válido</div>
+                        </div>
+
+                        <button type="submit" class="btn-registro">✨ Registrarse ✨</button>
+                        <div id="formFeedback" class="feedback"></div>
+                    </form>
+                </div>
+
+                <!-- Footer semántico -->
+                <footer class="page-footer">
+                    <p>© 2025 - Registro de Usuario | Validación de contraseña (mínimo 8 caracteres) | Diseño responsivo</p>
+                    <p style="margin-top: 6px; font-size: 0.7rem;">✅ Todos los campos con * son obligatorios</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function() {
+            const form = document.getElementById('registroForm');
+            const fullname = document.getElementById('fullname');
+            const birthdate = document.getElementById('birthdate');
+            const password = document.getElementById('password');
+            const country = document.getElementById('country');
+            const favColor = document.getElementById('favColor');
+            const avatarImg = document.getElementById('avatarImg');
+
+            // Elementos de error
+            const errorName = document.getElementById('errorName');
+            const errorDate = document.getElementById('errorDate');
+            const errorPassword = document.getElementById('errorPassword');
+            const errorCountry = document.getElementById('errorCountry');
+            const feedbackDiv = document.getElementById('formFeedback');
+
+            // Indicador fuerza contraseña (solo informativo)
+            const passwordStrengthSpan = document.getElementById('passwordStrength');
+
+            // Función para validar contraseña (mínimo 8 caracteres)
+            function isValidPassword(pass) {
+                return pass.length >= 8;
+            }
+
+            // Validación en tiempo real para contraseña (feedback visual)
+            password.addEventListener('input', function() {
+                const pass = password.value;
+                if (isValidPassword(pass)) {
+                    errorPassword.classList.remove('visible');
+                    passwordStrengthSpan.innerHTML = '✅ Contraseña válida (8+ caracteres)';
+                    passwordStrengthSpan.style.color = '#10b981';
+                } else {
+                    if (pass.length > 0) {
+                        errorPassword.classList.add('visible');
+                    } else {
+                        errorPassword.classList.remove('visible');
+                    }
+                    passwordStrengthSpan.innerHTML = '⚠️ Debe tener al menos 8 caracteres';
+                    passwordStrengthSpan.style.color = '#ef4444';
+                }
+                // Si el campo está vacío quitamos error visual extra
+                if (pass.length === 0) {
+                    errorPassword.classList.remove('visible');
+                    passwordStrengthSpan.innerHTML = '🔒 Mínimo 8 caracteres';
+                    passwordStrengthSpan.style.color = '';
+                }
+            });
+
+            // Validar que nombre no esté vacío
+            fullname.addEventListener('input', function() {
+                if (fullname.value.trim() === '') {
+                    errorName.classList.add('visible');
+                } else {
+                    errorName.classList.remove('visible');
+                }
+            });
+
+            // Validar fecha de nacimiento
+            birthdate.addEventListener('change', function() {
+                if (!birthdate.value) {
+                    errorDate.classList.add('visible');
+                } else {
+                    errorDate.classList.remove('visible');
+                }
+            });
+
+            // Validar país
+            country.addEventListener('input', function() {
+                if (country.value.trim() === '') {
+                    errorCountry.classList.add('visible');
+                } else {
+                    errorCountry.classList.remove('visible');
+                }
+            });
+
+            // También cambiaremos la imagen de perfil según el color favorito (solo estético, no requerido)
+            favColor.addEventListener('input', function() {
+                const color = favColor.value;
+                // Actualizar el avatar placeholder con el color favorito (opcional, mejora UX)
+                avatarImg.src = `https://ui-avatars.com/api/?background=${color.substring(1)}&color=fff&size=120&rounded=true&bold=true&length=2&font-size=0.50`;
+            });
+
+            // Submit del formulario
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                let isValid = true;
+
+                // Validar nombre
+                const nombreVal = fullname.value.trim();
+                if (nombreVal === '') {
+                    errorName.classList.add('visible');
+                    isValid = false;
+                } else {
+                    errorName.classList.remove('visible');
+                }
+
+                // Validar fecha nacimiento
+                if (!birthdate.value) {
+                    errorDate.classList.add('visible');
+                    isValid = false;
+                } else {
+                    errorDate.classList.remove('visible');
+                }
+
+                // Validar contraseña (mínimo 8 caracteres)
+                const passVal = password.value;
+                if (!isValidPassword(passVal)) {
+                    errorPassword.classList.add('visible');
+                    isValid = false;
+                } else {
+                    errorPassword.classList.remove('visible');
+                }
+
+                // Validar país
+                const paisVal = country.value.trim();
+                if (paisVal === '') {
+                    errorCountry.classList.add('visible');
+                    isValid = false;
+                } else {
+                    errorCountry.classList.remove('visible');
+                }
+
+                // Mostrar feedback final
+                if (isValid) {
+                    // Todo correcto
+                    const colorFavorito = favColor.value;
+                    feedbackDiv.className = 'feedback success';
+                    feedbackDiv.innerHTML = `🎉 ¡Registro exitoso! <br> Bienvenido/a ${nombreVal}. <br> 📅 Fecha: ${birthdate.value} | 🎨 Color favorito: ${colorFavorito} | 🌍 País: ${paisVal}<br>✅ Contraseña válida.`;
+                    
+                    // Opcional: resetear algunos campos? no es necesario, pero se puede limpiar si gustas
+                    // form.reset(); (descomentar si se quiere limpiar, pero se pierde info)
+                    // También se podría mantener la imagen con el color por defecto si se resetea
+                } else {
+                    feedbackDiv.className = 'feedback error';
+                    feedbackDiv.innerHTML = '❌ Por favor, completa todos los campos correctamente. <br> Revisa la contraseña (mínimo 8 caracteres), nombre, fecha y país.';
+                }
+
+                // Scroll suave al feedback
+                feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Desaparecer mensaje después de 6 segundos
+                setTimeout(() => {
+                    if (feedbackDiv.className.includes('success') || feedbackDiv.className.includes('error')) {
+                        feedbackDiv.style.opacity = '0';
+                        setTimeout(() => {
+                            feedbackDiv.className = 'feedback';
+                            feedbackDiv.innerHTML = '';
+                            feedbackDiv.style.opacity = '';
+                        }, 400);
+                    }
+                }, 6000);
+            });
+
+            // Validaciones iniciales: ocultar errores al inicio
+            errorName.classList.remove('visible');
+            errorDate.classList.remove('visible');
+            errorPassword.classList.remove('visible');
+            errorCountry.classList.remove('visible');
+            
+            // Eventos adicionales para mejorar experiencia: quitar feedback al empezar a escribir
+            const allInputs = [fullname, birthdate, password, country];
+            allInputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    if (feedbackDiv.className !== 'feedback') {
+                        feedbackDiv.className = 'feedback';
+                        feedbackDiv.innerHTML = '';
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
